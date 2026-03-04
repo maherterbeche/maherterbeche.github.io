@@ -1,0 +1,80 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+	<title> site de maher </title>
+	<meta charset="utf-8" />
+	<link rel="stylesheet" href="style.css" type="text/css" />
+</head>
+
+<body>
+	<div id="entete-de-page"> 
+		<p> Accueil <br/> </p>
+	</div> 
+	
+	<table id="bloc-menu" border="1">
+	<tr>
+		<th><a href="index.html"> Accueil </a></th>
+		<th><a href="productions.html">Productions scolaires</a></th>
+		<th><a href="passions.html">mes passions</a></th>
+		<th><a href="videos.html">mes videos</a></th>
+		<th><a href="site.html">mon site de reve</a></th>
+		
+	</tr>
+	</table> <br/> 
+	
+	<div id="contenu">
+		<h1> Site de maher </h1>
+		<img src="avatar.png" alt="mon_avatar" height="10%" width="10%"class="arrondie">
+		<h2> Je me présente</h2>
+		<p> je me presente je suis maher terbeche j'ai 15ans je suis nee le 5 avril 2010 . Mes passions sont la moto, les voitures, et sortir. Je suis au lycee Sacre coeur a Tourcoing en seconde13. J'aimerais bien etre kine. </p>
+		<div></div>
+		
+		<hr>
+		<audio  id="zic"src="music.mp3"></audio>
+<!--on nomme les boutons et leur statut -->
+<div>
+<a href="javascript:void(0)" onclick="changeState(0)" class="bouton">PLAY</a>
+<a href="javascript:void(0)" onclick="changeState(1)" class="bouton">PAUSE</a>
+<a href="javascript:void(0)" onclick="changeState(2)" class="bouton active">STOP</a>
+</div>
+<!--on écrit les variable du script -->
+<script>
+<!--on attribue valeur et fonction de chaque bouton -->
+function changeState(x){
+let boutons = document.querySelectorAll(".bouton");
+let audio = document.querySelector("#zic");
+for(let i =0; i<boutons.length; i++){
+boutons[i].classList.remove("active");
+}
+boutons[x].classList.add("active");
+if(x == 0){
+audio.play();
+}
+if(x == 1){
+audio.pause();
+}
+if(x == 2){
+audio.pause();
+audio.currentTime = 0;
+}
+}
+</script>
+		
+		<div id="infos">
+			<h3> A lire aussi: </h3>
+			<ul>
+				<li> <a href="site.html"> mon site de reve </a> </li>
+				<li><a href="passions.html">mes passions</a> </li>
+			</ul>
+		</div>
+	</div> <br/> 
+	<!--en dessous mon pied de page -->
+	<div id="pied-de-page">
+		<p> Projet SNT - Dernière mise à jour : 03/03/2026<br/>
+		Les textes et images utilisés n'engagent que son auteur : maher  </p>
+	</div> <br/> 
+
+</body>
+
+</html>
